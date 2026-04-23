@@ -1,0 +1,791 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    background: linear-gradient(rgba(0, 0, 0, 0.644), rgba(0, 0, 0, 0.589)), url('Img/fondo.jpg');
+    background-repeat: repeat;
+    background-attachment: fixed;
+    background-size: 1000px;
+    background-position: 0 0;
+    animation: moveBackground 30s linear infinite;
+    color: white;
+    min-height: 100vh;
+}
+
+@keyframes moveBackground {
+    from { background-position: 0% center; }
+    to { background-position: 100% center; }
+}
+
+/* ====================== HEADER ====================== */
+.barra-superior {
+display: flex;
+justify-content: space-between;
+align-items: center;
+width: 100%; 
+height: 70px; 
+background: rgba(10, 10, 10, 0.55);
+box-shadow: 0 15px 25px rgba(0,0,0,.6);
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+display: flex; 
+align-items: center;
+position: fixed; 
+top: 0;
+z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 30px;
+}
+
+.logo img {
+    width: 2.8rem;
+    height: 2.8rem;
+    object-fit: cover;
+}
+
+.menu-superior {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+}
+
+.menu-superior a {
+    color: #dcdcdc;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.menu-superior a:hover {
+    color: #02d914;
+    text-shadow: 0 0 10px rgba(2, 217, 20, 0.6);
+}
+
+.menu-superior a.activo {
+    color: #02d914;
+    text-shadow: 0 0 10px rgba(2, 217, 20, 0.6);
+}
+
+.menu-desplegable {
+    position: relative;
+}
+
+.submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #4b4b4b;
+    border-radius: 6px;
+    flex-direction: column;
+    padding: 5px 0;
+    z-index: 1001;
+}
+
+.submenu a {
+    padding: 10px 20px;
+    display: block;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.submenu a:hover {
+    background-color: #444;
+}
+
+.menu-desplegable:hover .submenu {
+    display: flex;
+}
+
+.perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-right: 40px;
+}
+
+.perfil-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.perfil-info img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: white;
+    padding: 4px;
+}
+
+.perfil-datos {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.85rem;
+    text-align: right;
+    line-height: 1.3;
+}
+
+.perfil-datos .nombre {
+    font-weight: bold;
+    color: #02d914;
+}
+
+.perfil-datos .id,
+.perfil-datos .rol {
+    color: #e0e0e0;
+}
+
+/* ====================== FOOTER ====================== */
+.footer-end,
+.p-footer {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.95rem;
+    color: #e8fcebbd;
+}
+
+/* ====================== TÍTULOS ====================== */
+.titulo,
+.titulo-burbuja,
+.login-box01 {
+    margin-top: 90px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 60%;
+    padding: 15px;
+    border-radius: 20px;
+    text-align: center;
+    background: #323133;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.titulo h1,
+.titulo-burbuja h1,
+.login-box01 h2 {
+    margin: 0;
+    color: white;
+}
+
+/* ====================== CONTENEDORES FORMULARIO ====================== */
+.contenedor-agregar,
+.contenedor-formulario,
+.caja-formulario {
+    width: 60%;
+    margin: 5px auto;
+    padding: 30px 20px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: #ffffff 0px 0px 10px;
+}
+
+/* ====================== FORMULARIOS ====================== */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: fit-content;
+    margin: 0 auto;
+    padding-left: 0;
+}
+
+.form-columna {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.fila {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+label {
+    width: 220px;
+    font-size: 22px;
+    color: white;
+    text-align: left;
+}
+
+.entrada {
+    width: 220px;
+    padding: 8px 15px;
+    border-radius: 5px;
+    border: none;
+    font-size: 18px;
+}
+
+/* ====================== BOTONES ====================== */
+.botones-usuario,
+.botones-acciones,
+.botones-actua-usuario {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.btn-cancelar,
+.btn-actualizar,
+.btn-cancelar-aceptar,
+.btn-eliminar,
+.btn-cancelar-eliminar,
+.enviar {
+    width: 170px;
+    margin-top: 15px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px 0;
+    color: #b6ff96;
+    font-size: 14px;
+    border: 2px solid #02e915;
+    border-radius: 6px;
+    background: transparent;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-cancelar:hover,
+.btn-actualizar:hover,
+.btn-cancelar-aceptar:hover,
+.btn-eliminar:hover,
+.btn-cancelar-eliminar:hover,
+.enviar:hover {
+    background: #02d914;
+    color: white;
+    box-shadow: 0 0 5px #02e915, 0 0 25px #00d812, 0 0 50px #00eb14;
+}
+
+.enviar h3 {
+    margin: 0;
+}
+
+/* ====================== INDEX ====================== */
+.caja-instructores,
+.caja-aprendices {
+    margin-top: 70px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 60px;
+    width: 230px;
+    border-radius: 8px;
+    color: rgb(255, 255, 255);
+    padding: 5px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.instructores,
+.aprendices {
+    margin: 10px auto;
+    width: 90%;
+    display: grid;
+    grid-template-columns: repeat(3, 240px);
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.15);
+    box-shadow: #ffffff 0px 0px 10px;
+}
+
+.ejeminstru01{
+min-width:270px;
+max-width:270px;
+flex-shrink:0;
+}
+
+.card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.imginstructores {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border: 4px solid #e6e6e6;
+    display: block;
+}
+
+.nombre-opciones {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.nombre-opciones h2 {
+    font-size: 18px;
+    line-height: 1.1;
+    color: white;
+    margin: 0;
+}
+
+.opciones {
+    position: relative;
+    display: inline-block;
+}
+
+.btn-opciones {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.menu-opciones {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 110px;
+    padding: 6px 8px;
+    background: rgba(0, 0, 0, 0.95);
+    border: 1px solid #5d5d5d;
+    border-radius: 6px;
+    z-index: 20;
+}
+
+.opciones:hover .menu-opciones {
+    display: block;
+}
+
+.menu-opciones a {
+    display: block;
+    color: #d7b4ff;
+    text-decoration: underline;
+    font-size: 14px;
+    margin: 3px 0;
+}
+
+.ejeminstru01 p {
+    margin: 3px 0;
+    font-size: 13px;
+    line-height: 1.15;
+}
+
+/* ====================== REGISTRO DE ACCESO ====================== */
+.login-box01 {
+    background: rgba(0, 0, 0, 0.18);
+    box-shadow: #ffffff 0px 0px 10px;
+}
+
+.container {
+    width: 90%;
+    margin: 10px auto 0;
+}
+
+.login-box {
+    width: 100%;
+    position: static;
+    transform: none;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    min-height: auto;
+    height: auto;
+    padding: 0;
+}
+
+.caja {
+    margin-bottom: 14px;
+    width: 100%;
+}
+
+.cajita {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.18);
+    border-radius: 10px;
+    box-shadow: #ffffff 0px 0px 10px;
+    padding: 16px 20px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(160px, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.columna {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.columna p,
+.columna h5 {
+    margin: 0;
+    color: white;
+}
+
+.h5 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.columna p {
+    font-size: 15px;
+}
+
+/* ====================== MENSAJES / ALERTAS ====================== */
+.mensaje-exito {
+    text-align: center;
+    padding: 20px;
+    color: white;
+}
+
+.mensaje-exito h2 {
+    margin-bottom: 10px;
+}
+
+.mensaje-exito p {
+    margin: 8px 0;
+}
+
+.advertencia h2 {
+    color: #ffd966;
+}
+
+.mensaje-oculto {
+    display: none;
+}
+
+/* ====================== PÁGINAS DE REPORTES ====================== */
+.page-reporte .titulo {
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding: 0;
+    width: 60%;
+}
+
+.page-reporte .titulo h1 {
+    color: white;
+    text-align: center;
+}
+
+.page-reporte .contenedor-formulario {
+    padding: 28px 20px 34px;
+}
+
+.page-reporte .formulario {
+    width: fit-content;
+    margin: 0 auto;
+    padding-left: 0;
+    align-items: stretch;
+}
+
+.page-reporte .fila {
+    width: 100%;
+    justify-content: center;
+    gap: 26px;
+}
+
+.page-reporte label {
+    width: 230px;
+    text-align: left;
+}
+
+.page-reporte .entrada {
+    width: 230px;
+}
+
+.page-reporte .enviar {
+    width: 180px;
+    padding: 12px 0;
+    border-radius: 5px;
+    font-size: 15px;
+    margin: 22px auto 0;
+}
+
+.page-reporte .aviso {
+    text-align: center;
+    width: 100%;
+    margin: 18px auto 8px;
+    padding: 0 30px;
+}
+
+.page-reporte .aviso h3 {
+    margin-bottom: 5px;
+}
+
+.page-reporte .aviso p {
+    text-align: center;
+}
+
+/* ====================== RESPONSIVE ====================== */
+@media (max-width: 1200px) {
+    .menu-superior {
+        gap: 25px;
+    }
+
+    .instructores,
+    .aprendices {
+        grid-template-columns: repeat(2, 240px);
+    }
+}
+
+@media (max-width: 900px) {
+    .menu-superior {
+        gap: 15px;
+        font-size: 14px;
+    }
+
+    .perfil {
+        display: none;
+    }
+
+    .instructores,
+    .aprendices {
+        grid-template-columns: repeat(2, 220px);
+        gap: 15px;
+    }
+
+    .contenedor-agregar,
+    .contenedor-formulario,
+    .caja-formulario,
+    .titulo,
+    .titulo-burbuja,
+    .login-box01 {
+        width: 90%;
+    }
+
+    .grid-container {
+        grid-template-columns: repeat(2, minmax(160px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .page-reporte .formulario {
+        width: 100%;
+    }
+
+    .page-reporte .fila {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .page-reporte label {
+        width: 100%;
+        text-align: center;
+    }
+
+    .page-reporte .entrada {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .page-reporte .titulo {
+        width: 90%;
+    }
+}
+
+@media (max-width: 600px) {
+    .menu-superior {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .instructores,
+    .aprendices {
+        grid-template-columns: 1fr;
+    }
+
+    .ejeminstru01 {
+        width: 90%;
+    }
+
+    .fila {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    label {
+        width: 100%;
+        text-align: left;
+    }
+
+    .entrada {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+
+    .cajita {
+        padding: 14px;
+    }
+
+    .login-box01 h2 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 400px) {
+    .menu-superior {
+        display: none;
+    }
+
+    .titulo,
+    .titulo-burbuja,
+    .login-box01 {
+        width: 90%;
+    }
+}
+
+.page-crear-usuario .titulo{
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding: 0;
+}
+
+.page-crear-usuario .titulo h1{
+    color: white;
+}
+
+.page-crear-usuario .formulario{
+    width: fit-content;
+    margin: 0 auto;
+    padding-left: 0;
+}
+
+.page-crear-usuario .fila{
+    justify-content: center;
+    gap: 24px;
+}
+
+.page-crear-usuario label{
+    width: 230px;
+    text-align: left;
+}
+
+.page-crear-usuario .entrada{
+    width: 230px;
+}
+.page-crear-usuario .botones-usuario{
+    margin-top: 28px;
+}
+
+.caja-instructores,
+.caja-aprendices {
+    margin-top: 100px;
+    text-align: center;
+}
+
+.caja-aprendices {
+    margin-top: 50px;
+}
+
+.contenedor-busqueda {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 18px 0 25px 0;
+}
+
+.barra-busqueda {
+    width: 380px;
+    max-width: 90%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #dcdcdc;
+    outline: none;
+    font-size: 15px;
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #222;
+}
+
+.contenedor-carrusel{
+position:relative;
+width:1120px;
+margin:auto;
+margin-bottom:30px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.carrusel-usuarios{
+display:flex;
+gap:20px;
+overflow:hidden;
+scroll-behavior:smooth;
+width:1120px;
+max-width:1120px;
+margin:auto;
+padding:10px 18px;
+box-sizing:border-box;
+}
+
+.flecha{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+background:rgba(0,0,0,0.5);
+color:white;
+border:none;
+width:38px;
+height:38px;
+border-radius:50%;
+font-size:22px;
+cursor:pointer;
+z-index:5;
+}
+
+.flecha:hover {
+    background-color: rgba(16, 214, 63, 0.8);
+    color: white;
+}
+
+.ejeminstru01 {
+    min-width: 340px;
+    max-width: 340px;
+    flex-shrink: 0;
+}
+.flecha-izquierda{
+left:-28px;
+}
+
+.flecha-derecha{
+right:-28px;
+}
